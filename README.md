@@ -1,25 +1,34 @@
 # essay-writer-creator
 
-A domain-aware parent skill that studies research papers and creates two standalone skills, one for experimental design and one for paper writing.
+> **Compile domain research papers into reusable, evidence-grounded Agent Skills—one for experimental design, one for paper writing.**
 
-## Contents
+`essay-writer-creator` is a domain-aware meta-skill that studies a corpus of research papers, technical reports, or exemplar manuscripts and distills their methodology, validation logic, and argumentative structure into two standalone, composable Codex skills:
 
-- SKILL.md is the parent skill entrypoint.
-- references/ contains the three guides needed by the parent skill.
-- examples/ contains two generated domain-specific skill pairs. The MCM pair was derived from the MCM C-paper corpus. The online word-game pair demonstrates transfer to a second domain.
+1. **`<domain>-experiment-design`**: Turns problem statements and raw data into structured research units, condition-driven model selection branches, baselines, ablation plans, and validation protocols.
+2. **`<domain>-paper-writing`**: Organizes claims, selects traceable evidence, generates reproducible figures/tables, and drafts or revises manuscripts according to domain conventions.
 
-The examples demonstrate the output format and domain-specific decisions. They can be installed independently. The repository excludes source papers, datasets, project reports, and private trial artifacts.
+Both child skills can be invoked independently or chained together through a lightweight **Research Handoff Table**, allowing seamless transition from experimental execution to final manuscript delivery.
 
-## Use
+---
 
-Load the parent skill and provide research papers or a folder of papers. It derives an experiment-design skill and a paper-writing skill, validates their local resources, and tests them on a held-out task when possible.
+## Key Capabilities
 
-## 中文简介
+- **Traceable Corpus Extraction**: Builds an anchored evidence table from source papers (recording exact file paths, page numbers, sections, equations, and figure/table IDs) rather than relying on lossy summaries.
+- **Condition-to-Method Branching**: Compares papers side-by-side along `Problem Constraints → Method Choice → Validation Evidence → Claim Boundaries` to extract actionable selection rules and fallback strategies.
+- **Shared Research Handoff Protocol**: Connects experimental outputs and writing inputs via a standardized 6-field schema (*Research Question, Source & Granularity, Method & Validation, Output & Evidence, Downstream & Limits, Status*).
+- **Built-in Held-Out Validation**: Benchmarks generated child skills against a vanilla baseline model on held-out tasks and cross-domain shifts before final delivery.
 
-essay-writer-creator 是一个论文领域技能母版。提供一组论文后，它会提炼实验方法、论证结构和证据要求，并生成一份实验设计子技能和一份论文写作子技能。
+---
 
-examples/ 中包含 MCM 和在线猜词两个领域的技能样例，不含其来源论文和数据。
+## Repository Structure
 
-## License
-
-MIT
+```text
+essay-writer-creator/
+├── SKILL.md                              # Meta-skill entrypoint and end-to-end workflow
+├── references/
+│   ├── corpus-extraction.md              # Anchored evidence extraction & cross-paper comparison guide
+│   ├── child-skill-design.md             # Specs for experiment/writing skills & handoff schema
+│   └── transfer-evaluation.md            # Held-out task benchmarking & domain-shift testing
+└── examples/                             # Generated child skill pairs (excluding raw papers/data)
+    ├── mcm-*/                            # Derived from an MCM Problem C data-insights corpus
+    └── *-word-game-*/                    # Demonstrates cross-domain transfer to online word-game strategy
